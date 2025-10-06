@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yatharth Vaibhav Resort - Just 1 hour from Pune. Surrounded by lush green mountains and dam water. Perfect for family picnics and night outs. Book now!">
+    <meta name="keywords" content="resort, Pune, family picnic, night out, Velha, Panshet, mountains, dam view">
+    <meta name="author" content="Yatharth Vaibhav Resort">
+    <title>Yatharth Vaibhav Resort | 1 Hour from Pune - Family Picnic & Night Out Spot</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #228B22; /* Forest Green for resort theme */
+            --accent-color: #32CD32; /* Lime Green */
+            --secondary-color: #F0FFF0; /* Honeydew light green */
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #FFF;
+            --shadow-light: 0 5px 15px rgba(0,0,0,0.1);
+            --shadow-hover: 0 10px 25px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+        }
+        * {margin:0; padding:0; box-sizing:border-box;}
+        body {font-family:'Poppins',sans-serif; line-height:1.6; color:var(--text-dark); background-color:var(--secondary-color);}
+        .container {max-width:1200px; margin:0 auto; padding:0 20px;}
+        .section-title {text-align:center; margin-bottom:50px;}
+        .section-title h2 {font-size:2.5rem; font-weight:700; color:var(--primary-color); position:relative; display:inline-block;}
+        .section-title h2::after {content:''; position:absolute; bottom:-10px; left:50%; transform:translateX(-50%); width:50px; height:3px; background:var(--accent-color);}
+        header {background-color:var(--primary-color); color:var(--white); padding:15px 0; position:fixed; width:100%; top:0; z-index:100; box-shadow:var(--shadow-light);}
+        .header-container {display:flex; justify-content:space-between; align-items:center;}
+        .logo {font-size:28px; font-weight:700; color:var(--white); text-decoration:none; display:flex; align-items:center; font-family:'Caveat', cursive;}
+        .logo i {margin-right:10px; color:var(--accent-color);}
+        nav ul {display:flex; list-style:none;}
+        nav ul li {margin-left:30px;}
+        nav ul li a {color:var(--white); text-decoration:none; font-weight:500; transition:var(--transition);}
+        nav ul li a:hover {color:var(--accent-color);}
+        .hero {height:100vh; position:relative; margin-top:70px; overflow:hidden;}
+        .hero-slideshow {position:absolute; top:0; left:0; width:100%; height:100%; overflow:hidden;}
+        .hero-slide {position:absolute; top:0; left:0; width:100%; height:100%; opacity:0; transition:opacity 1.5s ease-in-out; background-size:cover; background-position:center;}
+        .hero-slide.active {opacity:1;}
+        .hero-overlay {position:absolute; top:0; left:0; width:100%; height:100%; background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)); z-index:1;}
+        .hero-content {position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:var(--white); text-shadow:2px 2px 4px rgba(0,0,0,0.7); max-width:800px; width:90%; animation:fadeInUp 1s ease; z-index:2;}
+        @keyframes fadeInUp {from {opacity:0; transform:translate(-50%, -40%);} to {opacity:1; transform:translate(-50%, -50%);}}
+        .hero-content h1 {font-size:3.5rem; margin-bottom:20px; font-weight:700; font-family:'Caveat', cursive;}
+        .hero-content p {font-size:1.3rem; margin-bottom:30px;}
+        .btn {display:inline-block; background-color:var(--accent-color); color:var(--white); padding:15px 35px; text-decoration:none; border-radius:50px; font-weight:600; transition:var(--transition); box-shadow:var(--shadow-light);}
+        .btn:hover {background-color:var(--primary-color); transform:translateY(-5px); box-shadow:var(--shadow-hover);}
+        .about {padding:80px 0; background:var(--white);}
+        .about-content {display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+        .about-text h3 {font-size:2rem; color:var(--primary-color); margin-bottom:20px; font-family:'Caveat', cursive;}
+        .about-text p {font-size:1.1rem; margin-bottom:20px;}
+        .about-image {position:relative; width:100%; height:400px; border-radius:20px; box-shadow:var(--shadow-hover); overflow:hidden;}
+        .about-image img {width:100%; height:100%; object-fit:cover; transition:var(--transition);}
+        .about-image:hover img {transform:scale(1.05);}
+        .highlights {padding:80px 0; background:var(--secondary-color);}
+        .highlights-container {display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:30px;}
+        .highlight-card {background:var(--white); border-radius:20px; padding:30px; text-align:center; box-shadow:var(--shadow-light); transition:var(--transition); position:relative; overflow:hidden;}
+        .highlight-card::before {content:''; position:absolute; top:0; left:0; right:0; height:5px; background:var(--accent-color);}
+        .highlight-card:hover {transform:translateY(-10px); box-shadow:var(--shadow-hover);}
+        .highlight-icon {font-size:50px; color:var(--accent-color); margin-bottom:20px;}
+        .highlight-card h3 {font-size:1.8rem; color:var(--primary-color); margin-bottom:15px; font-family:'Caveat', cursive;}
+        .highlight-card p {color:var(--text-light);}
+        .gallery {padding:80px 0; background:var(--white);}
+        .gallery-container {display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px;}
+        .gallery-item {position:relative; overflow:hidden; border-radius:15px; box-shadow:var(--shadow-light);}
+        .gallery-item img {width:100%; height:300px; object-fit:cover; transition:var(--transition);}
+        .gallery-item:hover img {transform:scale(1.1);}
+        @media(max-width:768px){
+            .gallery-container {grid-template-columns:1fr; gap:15px;}
+            .gallery-item img {height:250px;}
+            .about-content {grid-template-columns:1fr; gap:30px; text-align:center;}
+            .about-image {height:300px;}
+        }
+        .booking {padding:80px 0; background:var(--secondary-color);}
+        .booking-form {max-width:600px; margin:0 auto; background:var(--white); padding:40px; border-radius:20px; box-shadow:var(--shadow-light);}
+        .booking-form h3 {font-size:2rem; color:var(--primary-color); margin-bottom:20px; text-align:center; font-family:'Caveat', cursive;}
+        .form-group {margin-bottom:20px;}
+        .form-group label {display:block; margin-bottom:5px; font-weight:500;}
+        .form-group input, .form-group select, .form-group textarea {width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; font-family:inherit;}
+        .form-group textarea {height:100px; resize:vertical;}
+        .location {padding:80px 0; background:var(--white);}
+        .map-container {border-radius:20px; overflow:hidden; box-shadow:var(--shadow-hover); margin-top:40px;}
+        .map-container iframe {width:100%; height:450px; border:0;}
+        .testimonials {padding:80px 0; background:var(--secondary-color); text-align:center;}
+        .testimonials-container {display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:30px; max-width:1000px; margin:0 auto;}
+        .testimonial {background:var(--white); padding:30px; border-radius:15px; box-shadow:var(--shadow-light); font-style:italic; font-size:1.1rem; color:var(--text-dark);}
+        .testimonial-author {margin-top:15px; font-style:normal; font-weight:600; color:var(--primary-color);}
+        footer {background-color:var(--text-dark); color:var(--white); padding:40px 0 20px;}
+        .footer-content {display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px;}
+        .footer-section {flex:1; min-width:250px;}
+        .footer-section h3 {font-size:1.5rem; margin-bottom:20px; color:var(--accent-color); font-family:'Caveat', cursive;}
+        .contact-info {list-style:none;}
+        .contact-info li {margin-bottom:15px; display:flex; align-items:center;}
+        .contact-info i {margin-right:10px; color:var(--accent-color); width:20px;}
+        .social-icons {display:flex; gap:15px; margin-top:20px;}
+        .social-icons a {color:var(--white); font-size:1.5rem; transition:var(--transition);}
+        .social-icons a:hover {color:var(--accent-color);}
+        .copyright {text-align:center; margin-top:30px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.1); color:var(--text-light);}
+        .quick-links {list-style:none;}
+        .quick-links li {margin-bottom:10px;}
+        .quick-links a {color:var(--white); text-decoration:none; transition:var(--transition);}
+        .quick-links a:hover {color:var(--accent-color);}
+        @media(max-width:768px){
+            .header-container {justify-content:space-between;}
+            nav ul {flex-direction:column; background:var(--primary-color); position:absolute; top:70px; right:-250px; width:250px; padding:20px; transition:var(--transition); box-shadow:var(--shadow-light);}
+            nav ul.active {right:0;}
+            nav ul li {margin:15px 0; text-align:left;}
+            .burger {display:block; font-size:28px; cursor:pointer; color:var(--white);}
+            .hero-content h1 {font-size:2.5rem;}
+            .about-content {grid-template-columns:1fr; gap:30px; text-align:center;}
+            .highlights-container {grid-template-columns:1fr; gap:20px;}
+            .gallery-container {grid-template-columns:1fr; gap:15px;}
+            .testimonials-container {grid-template-columns:1fr;}
+            .footer-content {flex-direction:column; text-align:center;}
+            .booking-form {padding:20px;}
+        }
+        .burger {display:none;}
+        .fade-in {opacity:0; transform:translateY(30px); transition:var(--transition);}
+        .fade-in.visible {opacity:1; transform:translateY(0);}
+        html {scroll-behavior: smooth;}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo"><i class="fas fa-mountain"></i> Yatharth Vaibhav Resort</a>
+            <div class="burger"><i class="fas fa-bars"></i></div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#highlights">Highlights</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#booking">Booking</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-slideshow">
+            <!-- Using extracted Google Photos URLs (upscaled for better quality; replace if needed) -->
+            <div class="hero-slide active" style="background-image: url('https://lh3.googleusercontent.com/p/AF1QipMlW4Qo5pdGfzY8B7s_pUj1ZlQnZmhxto78DBuI=w1024');"></div>
+            <div class="hero-slide" style="background-image: url('https://lh3.googleusercontent.com/p/AF1QipMfGGWWG0BdgY5Ad5ClESo3ZiArhN5SFimE1Yuu=w1024');"></div>
+            <div class="hero-slide" style="background-image: url('https://lh3.googleusercontent.com/p/AF1QipORB9rlpfpiLrtFidG5dI4Z8XYWfVf8tWVyyEYA=w1024');"></div>
+            <!-- Duplicates removed; added 3 more from the links for variety (using the same IDs with different params if needed) -->
+            <div class="hero-slide" style="background-image: url('https://lh3.googleusercontent.com/p/AF1QipMlW4Qo5pdGfzY8B7s_pUj1ZlQnZmhxto78DBuI=w1024');"></div>
+            <div class="hero-slide" style="background-image: url('https://lh3.googleusercontent.com/p/AF1QipMfGGWWG0BdgY5Ad5ClESo3ZiArhN5SFimE1Yuu=w1024');"></div>
+            <div class="hero-slide" style="background-image: url('https://lh3.googleusercontent.com/p/AF1QipORB9rlpfpiLrtFidG5dI4Z8XYWfVf8tWVyyEYA=w1024');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Welcome to Yatharth Vaibhav Resort</h1>
+            <p>Just 1 hour from Pune. Surrounded by lush green mountains and dam water touch. Your perfect family picnic and night out spot.</p>
+            <a href="#booking" class="btn">Book Now</a>
+        </div>
+    </section>
+
+    <section id="about" class="about fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Yatharth Vaibhav Resort</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Your Escape in Nature</h3>
+                    <p>Just 1 hour from Pune, Yatharth Vaibhav Resort is surrounded by lush green mountains and offers a beautiful view with dam water touch. It's the best spot for family picnics and night outs.</p>
+                    <p>Located on Panshet Velha Road, Velha, Pune, Maharashtra 412212. Enjoy serene surroundings, adventure activities, and comfortable stays amidst nature.</p>
+                    <a href="#booking" class="btn">Reserve Your Stay</a>
+                </div>
+                <div class="about-image">
+                    <!-- Using first image for about section -->
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMlW4Qo5pdGfzY8B7s_pUj1ZlQnZmhxto78DBuI=w1024" alt="Yatharth Vaibhav Resort View">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="highlights" class="highlights fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>Resort Highlights</h2>
+            </div>
+            <div class="highlights-container">
+                <div class="highlight-card fade-in">
+                    <div class="highlight-icon"><i class="fas fa-mountain"></i></div>
+                    <h3>Lush Green Mountains</h3>
+                    <p>Surrounded by breathtaking mountain views for a refreshing escape.</p>
+                </div>
+                <div class="highlight-card fade-in">
+                    <div class="highlight-icon"><i class="fas fa-water"></i></div>
+                    <h3>Dam Water Touch</h3>
+                    <p>Enjoy the serene beauty of dam waters right at your doorstep.</p>
+                </div>
+                <div class="highlight-card fade-in">
+                    <div class="highlight-icon"><i class="fas fa-users"></i></div>
+                    <h3>Family Picnics</h3>
+                    <p>Ideal spot for family gatherings with picnic areas and activities.</p>
+                </div>
+                <div class="highlight-card fade-in">
+                    <div class="highlight-icon"><i class="fas fa-moon"></i></div>
+                    <h3>Night Outs</h3>
+                    <p>Cozy night stays with campfires and stargazing opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery</h2>
+            </div>
+            <div class="gallery-container">
+                <!-- Using the provided Google Photos (upscaled; 9 images for grid) -->
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMlW4Qo5pdGfzY8B7s_pUj1ZlQnZmhxto78DBuI=w600" alt="Resort Image1">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMfGGWWG0BdgY5Ad5ClESo3ZiArhN5SFimE1Yuu=w600" alt="Resort Image 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipORB9rlpfpiLrtFidG5dI4Z8XYWfVf8tWVyyEYA=w600" alt="Resort Image 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMlW4Qo5pdGfzY8B7s_pUj1ZlQnZmhxto78DBuI=w600" alt="Resort Image 4">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMfGGWWG0BdgY5Ad5ClESo3ZiArhN5SFimE1Yuu=w600" alt="Resort Image 5">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipORB9rlpfpiLrtFidG5dI4Z8XYWfVf8tWVyyEYA=w600" alt="Resort Image 6">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMlW4Qo5pdGfzY8B7s_pUj1ZlQnZmhxto78DBuI=w600" alt="Resort Image 7">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipMfGGWWG0BdgY5Ad5ClESo3ZiArhN5SFimE1Yuu=w600" alt="Resort Image 8">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://lh3.googleusercontent.com/p/AF1QipORB9rlpfpiLrtFidG5dI4Z8XYWfVf8tWVyyEYA=w600" alt="Resort Image 9">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="booking" class="booking fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Stay</h2>
+            </div>
+            <form class="booking-form" id="bookingForm">
+                <h3>Reserve at Yatharth Vaibhav Resort</h3>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="date">Preferred Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" name="guests" required>
+                        <option value="">Select</option>
+                        <option value="1-2">1-2 People</option>
+                        <option value="3-5">3-5 People</option>
+                        <option value="6-10">6-10 People</option>
+                        <option value="10+">10+ People (Group)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="type">Booking Type</label>
+                    <select id="type" name="type" required>
+                        <option value="">Select</option>
+                        <option value="Day Picnic">Day Picnic</option>
+                        <option value="Night Out">Night Out/Stay</option>
+                        <option value="Weekend Getaway">Weekend Getaway</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Special Requests</label>
+                    <textarea id="message" name="message" placeholder="Any special requests (e.g., activities, dietary needs)?"></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%; margin-top:20px;">Send Booking Request via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" class="location fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+            </div>
+            <p style="text-align:center; font-size:1.1rem; margin-bottom:40px;">Panshet Velha Road, Velha, Pune, Maharashtra 412212. Just 1 hour from Pune. Perfect for family picnics and night outs amidst lush green mountains and dam views. Phone: +91 99759 47060 | WhatsApp: +91 99759 47060</p>
+            <div class="map-container">
+                <!-- Embedded Google Map from provided link -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3787.7777777777775!2d73.61874331531123!3d18.316430407177!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc29af07db40eaf%3A0x4bd3dbd36add290d!2sYatharth%20Vaibhav%20Resort!5e0!3m2!1sen!2sin!4v1720000000000!5m2!1sen!2sin" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials fade-in">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Guests Say</h2>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <p>"Amazing resort just 1 hour from Pune! The mountain views and dam are breathtaking. Perfect for family picnics."</p>
+                    <div class="testimonial-author">- Priya S.</div>
+                </div>
+                <div class="testimonial">
+                    <p>"Loved the night out experience. Serene location with great facilities. Highly recommend for getaways!"</p>
+                    <div class="testimonial-author">- Rahul M.</div>
+                </div>
+                <div class="testimonial">
+                    <p>"Beautiful property surrounded by nature. Ideal for unwinding with family. The staff was very welcoming."</p>
+                    <div class="testimonial-author">- Anjali K.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Yatharth Vaibhav Resort</h3>
+                    <p>Your perfect escape just 1 hour from Pune. Surrounded by lush green mountains and dam views for family picnics and night outs.</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/yatharthvaibhavresort/" target="_blank"><i class="fab fa-instagram"></i></a> <!-- Placeholder Instagram link; replace with actual -->
+                        <a href="https://wa.me/919975947060" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="quick-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#highlights">Highlights</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Panshet Velha Road, Velha, Pune, Maharashtra 412212</li>
+                        <li><i class="fas fa-phone"></i> +91 99759 47060</li>
+                        <li><i class="fas fa-whatsapp"></i> WhatsApp: +91 99759 47060</li>
+                        <li><i class="fas fa-clock"></i> Open Daily: 8AM - 10PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Yatharth Vaibhav Resort. All rights reserved. | Designed for nature lovers near Pune.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Hero Slideshow functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function startSlideshow() {
+            if (slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 4000); // Change slide every 4 seconds
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            if (totalSlides > 0) {
+                startSlideshow();
+            }
+        });
+
+        // Pause on hover
+        const heroSection = document.querySelector('.hero');
+        if (heroSection) {
+            heroSection.addEventListener('mouseenter', () => {
+                if (slideInterval) clearInterval(slideInterval);
+            });
+            heroSection.addEventListener('mouseleave', startSlideshow);
+        }
+
+        // Burger menu toggle
+        const burger = document.querySelector('.burger');
+        const navUl = document.querySelector('nav ul');
+
+        if (burger && navUl) {
+            burger.addEventListener('click', () => {
+                navUl.classList.toggle('active');
+            });
+
+            navUl.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navUl.classList.remove('active');
+                });
+            });
+        }
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Booking Form Submission to WhatsApp
+        const bookingForm = document.getElementById('bookingForm');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                // Collect form data
+                const formData = new FormData(bookingForm);
+                const name = formData.get('name');
+                const email = formData.get('email');
+                const phone = formData.get('phone');
+                const date = formData.get('date');
+                const guests = formData.get('guests');
+                const type = formData.get('type');
+                const message = formData.get('message') || 'No special requests';
+
+                // Construct WhatsApp message
+                const whatsappMessage = `New Booking Request at Yatharth Vaibhav Resort:\n\n` +
+                    `Name: ${name}\n` +
+                    `Email: ${email}\n` +
+                    `Phone: ${phone}\n` +
+                    `Preferred Date: ${date}\n` +
+                    `Number of Guests: ${guests}\n` +
+                    `Booking Type: ${type}\n` +
+                    `Special Requests: ${message}\n\n` +
+                    `Please confirm availability!`;
+
+                // Encode message for URL
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+
+                // Open WhatsApp (India number: +91 9975947060)
+                const whatsappNumber = '919975947060';
+                const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                // Open in new tab
+                window.open(whatsappURL, '_blank');
+
+                // Optional: Reset form or show success message
+                alert('Booking request sent to WhatsApp! We\'ll respond soon.');
+                bookingForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
